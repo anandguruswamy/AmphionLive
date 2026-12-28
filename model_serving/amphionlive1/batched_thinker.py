@@ -69,7 +69,7 @@ class BatchedThinker:
                 len_buckets.append(b)
                 b *= 2
         self.len_buckets = tuple(b for b in len_buckets if b < self.max_len) + (self.max_len,)
-        self.cuda_graph = cuda_graph and self.device.type == 'cuda'
+        self.cuda_graph = cuda_graph and self.device.type == 'cuda' and not torch.version.hip
         # The fused (compiled) delta step on CUDA; transformers' own recurrence on CPU (the tests compare to it).
         self.fused = self.device.type == 'cuda' if fused is None else bool(fused)
         self.types = _layer_types(cfg)

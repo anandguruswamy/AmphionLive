@@ -51,7 +51,12 @@ def _class_exists(target: str) -> bool:
 
 
 def load_preprocessor_and_encoder(path: str):
-    """(preprocessor, encoder, preprocessor cfg) from a .nemo, whole model or modules only."""
+    """(preprocessor, encoder, preprocessor cfg) from a .nemo, whole model or modules only.
+    If path is a HuggingFace safetensors directory (no .nemo file), use the nemo_shim."""
+    from pathlib import Path as _Path
+    if _Path(path).is_dir() and not (_Path(path) / 'model_config.yaml').exists():
+        from amphionlive1.nemo_shim import load_preprocessor_and_encoder_from_hf
+        return load_preprocessor_and_encoder_from_hf(str(path))
     folder = Path(path)
     if folder.is_dir():
         # Colab stages the two encoder assets once. mmap keeps the frozen ASR

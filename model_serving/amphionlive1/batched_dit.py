@@ -343,7 +343,7 @@ class BatchedDiT:
         cp, il, ol = ctx.coordinate_proj, dit.input_layer, dit.output_layer.linear
         self.w_in = (_t(cp.weight), _t(cp.bias), _t(il.weight), _t(il.bias))
         self.w_out = (_t(ol.weight), _t(ol.bias))
-        self.cuda_graph = cuda_graph and self.device.type == 'cuda'
+        self.cuda_graph = cuda_graph and self.device.type == 'cuda' and not torch.version.hip
         comp = compile and self.device.type == 'cuda'
         self._enter, self._mid, self._exit = (_compiled(f, comp) for f in (dit_enter, dit_mid, dit_exit))
         self.graphs = _Graphs()
@@ -560,7 +560,7 @@ class BatchedPatchEncoder:
                     _t(l.ffn.fc2.weight), _t(l.ffn.fc2.bias)) for l in layers]
         self.w_in = (_t(enc.in_proj.weight), _t(enc.in_proj.bias))
         self.w_out = (_t(enc.out_proj.weight), _t(enc.out_proj.bias))
-        self.cuda_graph = cuda_graph and self.device.type == 'cuda'
+        self.cuda_graph = cuda_graph and self.device.type == 'cuda' and not torch.version.hip
         comp = compile and self.device.type == 'cuda'
         self._enter, self._mid, self._exit = (_compiled(f, comp) for f in (enc_enter, enc_mid, enc_exit))
         self.graphs = _Graphs()

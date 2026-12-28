@@ -1,0 +1,12 @@
+# ROCm launch config — paths relative to model_serving/
+mimo_path: weights/MiMo-V2.6-Distill-Qwen-9B  # not used for merged HF checkpoints
+encoder_path: ../../../weights/nemotron-3.5-asr-streaming-0.6b
+dots_path: ../../../weights/amphionlive-talker
+
+encoder_prime_frames: 0
+att_context_size: [56, 1]
+fusion_dim: 1024
+fusion_window_frames: 38
+
+header_frames: null
+talker_number_words: false
